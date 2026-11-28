@@ -1,0 +1,103 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+var React = require("react");
+var ej2_react_spreadsheet_1 = require("@syncfusion/ej2-react-spreadsheet");
+var ej2_react_spreadsheet_2 = require("@syncfusion/ej2-react-spreadsheet");
+var ej2_react_spreadsheet_3 = require("@syncfusion/ej2-react-spreadsheet");
+var ej2_react_spreadsheet_4 = require("@syncfusion/ej2-react-spreadsheet");
+var data_1 = require("./data");
+var sample_base_1 = require("../common/sample-base");
+require("./spreadsheet.css");
+/**
+ * Chart sample
+ */
+function Chart() {
+    React.useEffect(function () {
+        (0, sample_base_1.updateSampleSection)();
+    }, []);
+    var spreadsheet;
+    var style = {
+        backgroundColor: '#e56590', color: '#fff',
+        fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle'
+    };
+    var chart = [{ type: 'Column', range: 'A3:E10' }];
+    function onCreated() {
+        // Formatting cells dynamically using cellFormat method
+        spreadsheet.cellFormat({ backgroundColor: '#e56590', color: '#fff', fontWeight: 'bold', textAlign: 'center' }, 'A3:E3');
+        // Applying currency format to the specified range.
+        spreadsheet.numberFormat('$#,##0.00', 'B4:E10');
+        // Merging the cells from A1 to E1
+        spreadsheet.merge('A1:E1');
+    }
+    return (React.createElement("div", { className: 'control-pane' },
+        React.createElement("div", { className: 'control-section spreadsheet-control' },
+            React.createElement(ej2_react_spreadsheet_1.SpreadsheetComponent, { openUrl: 'http://localhost:62528/api/spreadsheet/open', saveUrl: 'http://localhost:62528/api/spreadsheet/save', ref: function (ssObj) { spreadsheet = ssObj; }, created: onCreated.bind(this) },
+                React.createElement(ej2_react_spreadsheet_1.SheetsDirective, null,
+                    React.createElement(ej2_react_spreadsheet_1.SheetDirective, { name: 'GDP' },
+                        React.createElement(ej2_react_spreadsheet_2.RowsDirective, null,
+                            React.createElement(ej2_react_spreadsheet_2.RowDirective, { height: 30 },
+                                React.createElement(ej2_react_spreadsheet_2.CellsDirective, null,
+                                    React.createElement(ej2_react_spreadsheet_2.CellDirective, { value: 'Gross Domestic Product (in trillions)', style: style }))),
+                            React.createElement(ej2_react_spreadsheet_2.RowDirective, null,
+                                React.createElement(ej2_react_spreadsheet_2.CellsDirective, null,
+                                    React.createElement(ej2_react_spreadsheet_2.CellDirective, { index: 6, chart: chart })))),
+                        React.createElement(ej2_react_spreadsheet_4.RangesDirective, null,
+                            React.createElement(ej2_react_spreadsheet_3.RangeDirective, { dataSource: data_1.GDPData, startCell: 'A3' })),
+                        React.createElement(ej2_react_spreadsheet_1.ColumnsDirective, null,
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 80 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 75 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 75 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 75 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 75 })))))),
+        React.createElement("div", { id: "action-description" },
+            React.createElement("p", null, "This sample visualizes the data using chart feature by comparing the GDP of different countries with various years.")),
+        React.createElement("div", { id: "description" },
+            React.createElement("p", null,
+                "In this demo, the chart has been inserted in the specific cell position by using the ",
+                React.createElement("code", null, "chart"),
+                "property in the cell object. You can also insert a chart by using the ",
+                React.createElement("a", { target: "_blank", href: "https://ej2.syncfusion.com/javascript/documentation/api/spreadsheet#insertchart" }, " insertChart"),
+                "method. To enable or disable this feature use the ",
+                React.createElement("a", { target: "_blank", href: "https://ej2.syncfusion.com/javascript/documentation/api/spreadsheet#allowchart" }, " allowChart"),
+                "property in Spreadsheet."),
+            React.createElement("p", null,
+                "This sample is configured with import and export options. Use ",
+                React.createElement("b", null, "Ctrl + O"),
+                " to open an excel file and ",
+                React.createElement("b", null, "Ctrl + S"),
+                " to save an excel file with chart."),
+            React.createElement("p", null,
+                React.createElement("strong", null, "Key Features")),
+            React.createElement("ul", null,
+                React.createElement("li", null,
+                    React.createElement("strong", null, "Chart visualization"),
+                    " - Transform worksheet data into interactive visual representations for easier analysis and reporting."),
+                React.createElement("li", null,
+                    React.createElement("strong", null, "Multiple chart types"),
+                    " - Create column, bar, line, area, pie, and scatter charts to represent data in different ways."),
+                React.createElement("li", null,
+                    React.createElement("strong", null, "Dynamic data synchronization"),
+                    " - Keep charts automatically synchronized with the underlying worksheet data source."),
+                React.createElement("li", null,
+                    React.createElement("strong", null, "Chart customization"),
+                    " - Customize chart titles, legends, axes, data labels, styles, and layouts to match business requirements."),
+                React.createElement("li", null,
+                    React.createElement("strong", null, "Interactive chart management"),
+                    " - Insert, move, resize, and manage charts directly within the worksheet.")),
+            React.createElement("p", null, "Learn how to insert charts into cells and configure visualization options, as demonstrated in this sample."),
+            React.createElement("p", null,
+                React.createElement("strong", null, "Documentation Links")),
+            React.createElement("ul", null,
+                React.createElement("li", null,
+                    React.createElement("a", { target: "_blank", href: "https://help.syncfusion.com/document-processing/excel/spreadsheet/react/charts-and-visualizations/insert-charts" }, "Insert Chart")),
+                React.createElement("li", null,
+                    React.createElement("a", { target: "_blank", href: "https://help.syncfusion.com/document-processing/excel/spreadsheet/react/charts-and-visualizations/customize-chart-appearance" }, "Chart Appearance Customization"))),
+            React.createElement("p", null,
+                React.createElement("strong", null, "More Resources")),
+            React.createElement("ul", null,
+                React.createElement("li", null,
+                    React.createElement("a", { target: "_blank", href: "https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#insertchart" }, "Insert Chart API Reference")),
+                React.createElement("li", null,
+                    React.createElement("a", { target: "_blank", href: "https://www.syncfusion.com/spreadsheet-editor-sdk/react-spreadsheet-editor" }, "React Spreadsheet Editor Overview"))))));
+}
+exports.default = Chart;
