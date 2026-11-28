@@ -1,0 +1,103 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+var React = require("react");
+var ej2_react_spreadsheet_1 = require("@syncfusion/ej2-react-spreadsheet");
+var ej2_react_spreadsheet_2 = require("@syncfusion/ej2-react-spreadsheet");
+var data_1 = require("./data");
+var sample_base_1 = require("../common/sample-base");
+require("./spreadsheet.css");
+/**
+ * Freeze pane Spreadsheet sample
+ */
+function FreezePane() {
+    React.useEffect(function () {
+        (0, sample_base_1.updateSampleSection)();
+    }, []);
+    var spreadsheet;
+    var cellStyle = { fontSize: '12pt', fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle' };
+    var bold = { fontWeight: 'bold' };
+    function onCreated() {
+        spreadsheet.wrap("C2:P2");
+        spreadsheet.merge('A1:B1');
+        spreadsheet.merge('C1:P1');
+        spreadsheet.cellFormat({
+            backgroundColor: '#4e4ee6', color: '#FFFFF4', fontSize: '12pt', fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle'
+        }, 'A1:P2');
+        spreadsheet.cellFormat({ backgroundColor: '#4e4ee6', color: '#FFFFF4' }, 'A3:B26');
+        spreadsheet.numberFormat('$#,##0.00', 'C2:P26');
+        spreadsheet.numberFormat('$#,##0.00', 'O27:P27');
+    }
+    return (React.createElement("div", { className: 'control-pane' },
+        React.createElement("div", { className: 'control-section spreadsheet-control' },
+            React.createElement(ej2_react_spreadsheet_1.SpreadsheetComponent, { openUrl: 'http://localhost:62528/api/spreadsheet/open', saveUrl: 'http://localhost:62528/api/spreadsheet/save', ref: function (ssObj) { spreadsheet = ssObj; }, created: onCreated.bind(this) },
+                React.createElement(ej2_react_spreadsheet_1.SheetsDirective, null,
+                    React.createElement(ej2_react_spreadsheet_1.SheetDirective, { name: 'Gross Salary', frozenRows: 2, frozenColumns: 2, selectedRange: 'C1' },
+                        React.createElement(ej2_react_spreadsheet_1.RangesDirective, null,
+                            React.createElement(ej2_react_spreadsheet_1.RangeDirective, { dataSource: data_1.freezePaneData, startCell: 'A2' })),
+                        React.createElement(ej2_react_spreadsheet_2.RowsDirective, null,
+                            React.createElement(ej2_react_spreadsheet_2.RowDirective, null,
+                                React.createElement(ej2_react_spreadsheet_2.CellsDirective, null,
+                                    React.createElement(ej2_react_spreadsheet_2.CellDirective, { index: 1, value: 'Period', style: cellStyle }),
+                                    React.createElement(ej2_react_spreadsheet_2.CellDirective, { index: 3, value: 'Total Gross Salary', style: cellStyle }))),
+                            React.createElement(ej2_react_spreadsheet_2.RowDirective, { index: 26 },
+                                React.createElement(ej2_react_spreadsheet_2.CellsDirective, null,
+                                    React.createElement(ej2_react_spreadsheet_2.CellDirective, { index: 13, value: "Total Amount:", style: bold }),
+                                    React.createElement(ej2_react_spreadsheet_2.CellDirective, { formula: '=SUM(O4:O26)', style: cellStyle }),
+                                    React.createElement(ej2_react_spreadsheet_2.CellDirective, { formula: '=SUM(P4:P26)', style: cellStyle })))),
+                        React.createElement(ej2_react_spreadsheet_1.ColumnsDirective, null,
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 80 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 80 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 100 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 100 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 100 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 100 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 100 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 100 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 100 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 100 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 100 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 100 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 80 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 100 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 100 }),
+                            React.createElement(ej2_react_spreadsheet_2.ColumnDirective, { width: 100 })))))),
+        React.createElement("div", { id: "action-description" },
+            React.createElement("p", null,
+                "This sample demonstrates the ",
+                React.createElement("code", null, "Spreadsheet"),
+                " freeze pane feature by applying frozen rows and columns with the Gross Salary scenario as an example. In this sample, you can see the frozen rows/columns that are visible while scrolling the sheet content vertically/horizontally.")),
+        React.createElement("div", { id: "description" },
+            React.createElement("p", null,
+                "Freeze Panes helps you to keep particular rows or columns visible when scrolling the sheet content in the spreadsheet. You can specify the number of frozen rows and columns using ",
+                React.createElement("code", null, "frozenRows"),
+                " and ",
+                React.createElement("code", null, "frozenColumns"),
+                " properties inside the `Sheet` property."),
+            React.createElement("p", null, "In this sample, the first 2 rows and columns are frozen using the `frozenRows` and `frozenColumns` properties."),
+            React.createElement("p", null,
+                React.createElement("strong", null, "Key Features")),
+            React.createElement("ul", null,
+                React.createElement("li", null,
+                    React.createElement("strong", null, "Freeze panes"),
+                    " - Keep important rows and columns visible while scrolling through large worksheets for easier data navigation."),
+                React.createElement("li", null,
+                    React.createElement("strong", null, "Frozen rows"),
+                    " - Retain header rows at the top of the worksheet using the frozenRows property."),
+                React.createElement("li", null,
+                    React.createElement("strong", null, "Frozen columns"),
+                    " -  Keep key columns visible during horizontal scrolling using the frozenColumns property.")),
+            React.createElement("p", null, "Learn how to freeze rows and columns so they stay visible while scrolling, as demonstrated in this sample."),
+            React.createElement("p", null,
+                React.createElement("strong", null, "Documentation Link")),
+            React.createElement("ul", null,
+                React.createElement("li", null,
+                    React.createElement("a", { target: "_blank", href: "https://help.syncfusion.com/document-processing/excel/spreadsheet/react/rows-and-columns/freeze-pane" }, "Freeze Panes"))),
+            React.createElement("p", null,
+                React.createElement("strong", null, "More Resources")),
+            React.createElement("ul", null,
+                React.createElement("li", null,
+                    React.createElement("a", { target: "_blank", href: "https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#freezepanes" }, "Freeze Panes API Reference")),
+                React.createElement("li", null,
+                    React.createElement("a", { target: "_blank", href: "https://www.syncfusion.com/spreadsheet-editor-sdk/react-spreadsheet-editor" }, "React Spreadsheet Editor Overview"))))));
+}
+exports.default = FreezePane;

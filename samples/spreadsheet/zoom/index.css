@@ -1,0 +1,111 @@
+.control-section.spreadsheet-control {
+    height: 550px;
+}
+
+#sb-content .e-spreadsheet .e-tab .e-tab-text {
+    display: inherit;
+}
+
+.e-spreadsheet .e-cell .e-radio-wrapper {
+    margin: 5px;
+}
+
+.e-spreadsheet .e-cell .e-radio-wrapper:first-child {
+        margin-left: 0;
+}
+
+.e-spreadsheet .e-cell .e-radio + label .e-label {
+    color: rgba(0, 0, 0, 0.87);
+}
+
+.material-dark .e-custom-spreadsheet.e-spreadsheet .e-sheet .e-sheet-content .e-cell-template .e-input-group.e-control-wrapper {
+    background-color: rgb(56, 56, 56);
+}
+
+.material-dark .e-custom-spreadsheet.e-spreadsheet .e-sheet .e-sheet-content .e-cell-template .e-radio+label .e-label {
+    color: #000;
+}
+
+.material-dark .e-custom-spreadsheet.e-spreadsheet .e-sheet .e-sheet-content .e-cell-template .e-radio+label::before {
+    background-color: #fff;
+    border-color: #757575;
+}
+
+.material-dark .e-custom-spreadsheet.e-spreadsheet .e-sheet .e-sheet-content .e-cell-template .e-radio:checked+label::before {
+    border-color: #00b0ff;
+}
+
+.material-dark .e-custom-spreadsheet.e-spreadsheet .e-sheet .e-sheet-content .e-cell-template .e-radio-wrapper {
+    padding-right: 10px;
+}
+
+.material-dark .e-custom-spreadsheet.e-spreadsheet .e-sheet .e-sheet-content .e-cell-template .e-btn.e-flat {
+    color: #000;
+}
+
+.fluent2-dark .e-custom-spreadsheet.e-spreadsheet .e-sheet .e-sheet-content .e-cell-template .e-btn.e-flat {
+    background-color: #292929;
+}
+
+.bootstrap5\.3-dark .e-custom-spreadsheet.e-spreadsheet .e-sheet .e-sheet-content .e-cell-template .e-btn.e-flat {
+    background-color: #212529;
+    color: #dee2e6;
+}
+
+.tailwind3-dark .e-custom-spreadsheet.e-spreadsheet .e-sheet .e-sheet-content .e-cell-template .e-btn.e-flat {
+        background-color: #111827;
+}
+
+.sliderwrap {
+  margin-top: 20px;
+}
+
+.sliderwrap label {
+  font-size: 13px;
+  font-weight: 100;
+  margin-top: 15px;
+  padding-bottom: 15px;
+}
+
+.wrap {
+  box-sizing: border-box;
+  height: 50px;
+  margin: 10px;
+  width: 50%;
+}
+
+.wrap .label {
+  text-align: center;
+}
+
+.labeltext {
+  text-align: center;
+}
+
+.control-label {
+  margin: 10px;
+}
+
+.control-group {
+  margin-bottom: 20px;
+}
+
+.e-input-group.e-control-wrapper {
+    width: 50%;
+}
+
+.property-section-heading {
+    margin: 10px;
+}
+
+.e-input-group {
+    margin: 10px;
+}
+
+.e-control-wrapper.e-slider-container.e-horizontal {
+    height: 0;
+}
+
+.zoom-properties {
+    margin: 20px 10px;
+}
