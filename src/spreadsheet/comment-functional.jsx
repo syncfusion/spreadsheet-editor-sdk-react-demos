@@ -38,7 +38,7 @@ function Comment() {
     }
     return (<div className='control-pane'>
             <div className='control-section spreadsheet-control'>
-                <SpreadsheetComponent ref={(ssObj) => { spreadsheet = ssObj; }} created={onCreated.bind(this)} showCommentsPane={true} openUrl='http://localhost:62528/api/spreadsheet/open' saveUrl='http://localhost:62528/api/spreadsheet/save'>
+                <SpreadsheetComponent ref={(ssObj) => { spreadsheet = ssObj; }} created={onCreated.bind(this)} showCommentsPane={true} openUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open' saveUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save'>
                     <SheetsDirective>
                         <SheetDirective name='Shipment Details'>
                             <RangesDirective>

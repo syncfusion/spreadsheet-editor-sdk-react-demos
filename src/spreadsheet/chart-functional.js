@@ -17,13 +17,13 @@ function Chart() {
     }, []);
     var spreadsheet;
     var style = {
-        backgroundColor: '#e56590', color: '#fff',
+        backgroundColor: '#D21856', color: '#F5F5F5',
         fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle'
     };
     var chart = [{ type: 'Column', range: 'A3:E10' }];
     function onCreated() {
         // Formatting cells dynamically using cellFormat method
-        spreadsheet.cellFormat({ backgroundColor: '#e56590', color: '#fff', fontWeight: 'bold', textAlign: 'center' }, 'A3:E3');
+        spreadsheet.cellFormat({ backgroundColor: '#D21856', color: '#F5F5F5', fontWeight: 'bold', textAlign: 'center' }, 'A3:E3');
         // Applying currency format to the specified range.
         spreadsheet.numberFormat('$#,##0.00', 'B4:E10');
         // Merging the cells from A1 to E1
@@ -31,7 +31,7 @@ function Chart() {
     }
     return (React.createElement("div", { className: 'control-pane' },
         React.createElement("div", { className: 'control-section spreadsheet-control' },
-            React.createElement(ej2_react_spreadsheet_1.SpreadsheetComponent, { openUrl: 'http://localhost:62528/api/spreadsheet/open', saveUrl: 'http://localhost:62528/api/spreadsheet/save', ref: function (ssObj) { spreadsheet = ssObj; }, created: onCreated.bind(this) },
+            React.createElement(ej2_react_spreadsheet_1.SpreadsheetComponent, { openUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open', saveUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save', ref: function (ssObj) { spreadsheet = ssObj; }, created: onCreated.bind(this) },
                 React.createElement(ej2_react_spreadsheet_1.SheetsDirective, null,
                     React.createElement(ej2_react_spreadsheet_1.SheetDirective, { name: 'GDP' },
                         React.createElement(ej2_react_spreadsheet_2.RowsDirective, null,

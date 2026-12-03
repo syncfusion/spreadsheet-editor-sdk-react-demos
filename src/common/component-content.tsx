@@ -619,7 +619,7 @@ export function checkApiTableDataSource(): void {
         return;
     }
     let hash: string[] = location.hash.split('/');
-    let data: Object[] = window.apiList[hash[2] + '/' + getRoutePathWithoutQuery(hash[3]).replace('.html', '')] || [];
+    let data: Object[] = (window.apiList || {})[hash[2] + '/' + getRoutePathWithoutQuery(hash[3]).replace('.html', '')] || [];
     if (!data.length) {
         const host = document.getElementById('api-grid');
         if (host) host.innerHTML = '';

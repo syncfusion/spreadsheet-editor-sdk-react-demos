@@ -11,7 +11,7 @@ import './spreadsheet.css';
 
 export class Hyperlink extends SampleBase<{}, {}> {
     public spreadsheet: SpreadsheetComponent;
-    public style1: CellStyleModel = { fontWeight: 'bold', textAlign: 'center', backgroundColor: '#279377', color: '#ffffff' };
+    public style1: CellStyleModel = { fontWeight: 'bold', textAlign: 'center', backgroundColor: '#1B7962', color: '#FFFFFF' };
     public currencyFormat: string = '$#,##0.00';
     public onCreated(): void {
         this.spreadsheet.merge('Cart!A1:F2');
@@ -19,12 +19,12 @@ export class Hyperlink extends SampleBase<{}, {}> {
         this.spreadsheet.setBorder({ border: '1px solid #A6A6A6' }, 'Cart!A1:F12');
         this.spreadsheet.cellFormat({ textAlign: 'center', verticalAlign: 'middle' }, 'A1:F12');
         this.spreadsheet.cellFormat({
-                    fontWeight: 'bold', textAlign: 'center', backgroundColor: '#279377',
-                    color: '#ffffff'
+                    fontWeight: 'bold', textAlign: 'center', backgroundColor: '#1B7962',
+                    color: '#FFFFFF'
                 }, 'Cart!A3:F3');
         this.spreadsheet.cellFormat({
-                    fontWeight: 'bold', textAlign: 'center', backgroundColor: '#279377',
-                    color: '#ffffff'
+                    fontWeight: 'bold', textAlign: 'center', backgroundColor: '#1B7962',
+                    color: '#FFFFFF'
                 }, 'Stock!A1:E1');
         this.spreadsheet.wrap('Stock!B1:D1');
         this.spreadsheet.setBorder({ border: '1px solid #A6A6A6' }, 'Stock!A1:E10');
@@ -43,7 +43,7 @@ export class Hyperlink extends SampleBase<{}, {}> {
                                 <RowsDirective>
                                     <RowDirective>
                                         <CellsDirective>
-                                            <CellDirective value='Shopping Cart' style={{ fontSize: '20pt', fontWeight: 'bold', textAlign: 'center', backgroundColor: '#279377', verticalAlign: 'middle', color: '#ffffff' }} ></CellDirective>
+                                            <CellDirective value='Shopping Cart' style={{ fontSize: '20pt', fontWeight: 'bold', textAlign: 'center', backgroundColor: '#1B7962', verticalAlign: 'middle', color: '#FFFFFF' }} ></CellDirective>
                                         </CellsDirective>
                                     </RowDirective>
                                     <RowDirective index={2}>

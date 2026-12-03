@@ -46,7 +46,7 @@ var FreezePane = /** @class */ (function (_super) {
         var _this = this;
         return (React.createElement("div", { className: 'control-pane' },
             React.createElement("div", { className: 'control-section spreadsheet-control' },
-                React.createElement(ej2_react_spreadsheet_1.SpreadsheetComponent, { openUrl: 'http://localhost:62528/api/spreadsheet/open', saveUrl: 'http://localhost:62528/api/spreadsheet/save', ref: function (ssObj) { _this.spreadsheet = ssObj; }, created: this.onCreated.bind(this) },
+                React.createElement(ej2_react_spreadsheet_1.SpreadsheetComponent, { openUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open', saveUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save', ref: function (ssObj) { _this.spreadsheet = ssObj; }, created: this.onCreated.bind(this) },
                     React.createElement(ej2_react_spreadsheet_1.SheetsDirective, null,
                         React.createElement(ej2_react_spreadsheet_1.SheetDirective, { name: 'Gross Salary', frozenRows: 2, frozenColumns: 2, selectedRange: 'C1' },
                             React.createElement(ej2_react_spreadsheet_1.RangesDirective, null,
@@ -115,7 +115,32 @@ var FreezePane = /** @class */ (function (_super) {
                     React.createElement("li", null,
                         React.createElement("a", { target: "_blank", href: "https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#freezepanes" }, "Freeze Panes API Reference")),
                     React.createElement("li", null,
-                        React.createElement("a", { target: "_blank", href: "https://www.syncfusion.com/spreadsheet-editor-sdk/react-spreadsheet-editor" }, "React Spreadsheet Editor Overview"))))));
+                        React.createElement("a", { target: "_blank", href: "https://www.syncfusion.com/spreadsheet-editor-sdk/react-spreadsheet-editor" }, "React Spreadsheet Editor Overview")))),
+            React.createElement("div", { id: "description" },
+                React.createElement("p", null,
+                    "Freeze Panes helps you to keep particular rows or columns visible when scrolling the sheet content in the spreadsheet. You can specify the number of frozen rows and columns using ",
+                    React.createElement("code", null, "frozenRows"),
+                    " and ",
+                    React.createElement("code", null, "frozenColumns"),
+                    " properties inside the `Sheet` property."),
+                React.createElement("p", null, "In this sample, the first 2 rows and columns are frozen using the `frozenRows` and `frozenColumns` properties."),
+                React.createElement("p", null, "Learn how to freeze rows and columns so they stay visible while scrolling, as demonstrated in this sample."),
+                React.createElement("p", null,
+                    React.createElement("strong", null, "Documentation Links")),
+                React.createElement("ul", null,
+                    React.createElement("li", null,
+                        React.createElement("a", { target: "_blank", href: "https://help.syncfusion.com/document-processing/excel/spreadsheet/react/rows-and-columns/freeze-pane" }, "Freeze Panes")),
+                    React.createElement("li", null,
+                        React.createElement("a", { target: "_blank", href: "https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#freezepanes" }, "API Reference"))),
+                React.createElement("p", null,
+                    React.createElement("strong", null, "More Resources")),
+                React.createElement("ul", null,
+                    React.createElement("li", null,
+                        React.createElement("a", { target: "_blank", href: "https://support.syncfusion.com/kb/web/section/1272" }, "Knowledge Base"))),
+                React.createElement("p", null,
+                    "Looking for the full React Spreadsheet Editor overview, features, pricing, and documentation? Visit the",
+                    React.createElement("a", { target: "_blank", href: "https://www.syncfusion.com/spreadsheet-editor-sdk/react-spreadsheet-editor" }, " React Spreadsheet Editor"),
+                    " page."))));
     };
     return FreezePane;
 }(sample_base_1.SampleBase));

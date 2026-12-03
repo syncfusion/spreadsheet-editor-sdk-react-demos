@@ -11,12 +11,12 @@ import './spreadsheet.css';
  */
 export class Chart extends SampleBase {
     spreadsheet;
-    style = { backgroundColor: '#e56590', color: '#fff',
+    style = { backgroundColor: '#D21856', color: '#F5F5F5',
         fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle' };
     chart = [{ type: 'Column', range: 'A3:E10' }];
     onCreated() {
         // Formatting cells dynamically using cellFormat method
-        this.spreadsheet.cellFormat({ backgroundColor: '#e56590', color: '#fff', fontWeight: 'bold', textAlign: 'center' }, 'A3:E3');
+        this.spreadsheet.cellFormat({ backgroundColor: '#D21856', color: '#F5F5F5', fontWeight: 'bold', textAlign: 'center' }, 'A3:E3');
         // Applying currency format to the specified range.
         this.spreadsheet.numberFormat('$#,##0.00', 'B4:E10');
         // Merging the cells from A1 to E1
@@ -25,7 +25,7 @@ export class Chart extends SampleBase {
     render() {
         return (<div className='control-pane'>
                 <div className='control-section spreadsheet-control'>
-                    <SpreadsheetComponent openUrl='http://localhost:62528/api/spreadsheet/open' saveUrl='http://localhost:62528/api/spreadsheet/save' ref={(ssObj) => { this.spreadsheet = ssObj; }} created={this.onCreated.bind(this)}>
+                    <SpreadsheetComponent openUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open' saveUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save' ref={(ssObj) => { this.spreadsheet = ssObj; }} created={this.onCreated.bind(this)}>
                         <SheetsDirective>
                             <SheetDirective name='GDP'>
                                 <RowsDirective>

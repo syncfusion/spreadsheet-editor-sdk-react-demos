@@ -1,10 +1,5 @@
 {
   "supplemental": {
-    "version": {
-      "_number": "$Revision: 12732 $",
-      "_unicodeVersion": "9.0.0",
-      "_cldrVersion": "31"
-    },
     "numberingSystems": {
       "adlm": {
         "_digits": "𞥐𞥑𞥒𞥓𞥔𞥕𞥖𞥗𞥘𞥙",
@@ -62,6 +57,10 @@
         "_digits": "०१२३४५६७८९",
         "_type": "numeric"
       },
+      "diak": {
+        "_digits": "𑥐𑥑𑥒𑥓𑥔𑥕𑥖𑥗𑥘𑥙",
+        "_type": "numeric"
+      },
       "ethi": {
         "_rules": "ethiopic",
         "_type": "algorithmic"
@@ -73,6 +72,14 @@
       "geor": {
         "_rules": "georgian",
         "_type": "algorithmic"
+      },
+      "gong": {
+        "_digits": "𑶠𑶡𑶢𑶣𑶤𑶥𑶦𑶧𑶨𑶩",
+        "_type": "numeric"
+      },
+      "gonm": {
+        "_digits": "𑵐𑵑𑵒𑵓𑵔𑵕𑵖𑵗𑵘𑵙",
+        "_type": "numeric"
       },
       "grek": {
         "_rules": "greek-upper",
@@ -122,6 +129,10 @@
         "_digits": "𖭐𖭑𖭒𖭓𖭔𖭕𖭖𖭗𖭘𖭙",
         "_type": "numeric"
       },
+      "hmnp": {
+        "_digits": "𞅀𞅁𞅂𞅃𞅄𞅅𞅆𞅇𞅈𞅉",
+        "_type": "numeric"
+      },
       "java": {
         "_digits": "꧐꧑꧒꧓꧔꧕꧖꧗꧘꧙",
         "_type": "numeric"
@@ -134,8 +145,16 @@
         "_rules": "ja/SpelloutRules/spellout-cardinal-financial",
         "_type": "algorithmic"
       },
+      "jpanyear": {
+        "_rules": "ja/SpelloutRules/spellout-numbering-year-latn",
+        "_type": "algorithmic"
+      },
       "kali": {
         "_digits": "꤀꤁꤂꤃꤄꤅꤆꤇꤈꤉",
+        "_type": "numeric"
+      },
+      "kawi": {
+        "_digits": "𑽐𑽑𑽒𑽓𑽔𑽕𑽖𑽗𑽘𑽙",
         "_type": "numeric"
       },
       "khmr": {
@@ -222,6 +241,10 @@
         "_digits": "꧰꧱꧲꧳꧴꧵꧶꧷꧸꧹",
         "_type": "numeric"
       },
+      "nagm": {
+        "_digits": "𞓰𞓱𞓲𞓳𞓴𞓵𞓶𞓷𞓸𞓹",
+        "_type": "numeric"
+      },
       "newa": {
         "_digits": "𑑐𑑑𑑒𑑓𑑔𑑕𑑖𑑗𑑘𑑙",
         "_type": "numeric"
@@ -242,6 +265,10 @@
         "_digits": "𐒠𐒡𐒢𐒣𐒤𐒥𐒦𐒧𐒨𐒩",
         "_type": "numeric"
       },
+      "rohg": {
+        "_digits": "𐴰𐴱𐴲𐴳𐴴𐴵𐴶𐴷𐴸𐴹",
+        "_type": "numeric"
+      },
       "roman": {
         "_rules": "roman-upper",
         "_type": "algorithmic"
@@ -252,6 +279,10 @@
       },
       "saur": {
         "_digits": "꣐꣑꣒꣓꣔꣕꣖꣗꣘꣙",
+        "_type": "numeric"
+      },
+      "segment": {
+        "_digits": "🯰🯱🯲🯳🯴🯵🯶🯷🯸🯹",
         "_type": "numeric"
       },
       "shrd": {
@@ -306,12 +337,20 @@
         "_digits": "𑓐𑓑𑓒𑓓𑓔𑓕𑓖𑓗𑓘𑓙",
         "_type": "numeric"
       },
+      "tnsa": {
+        "_digits": "𖫀𖫁𖫂𖫃𖫄𖫅𖫆𖫇𖫈𖫉",
+        "_type": "numeric"
+      },
       "vaii": {
         "_digits": "꘠꘡꘢꘣꘤꘥꘦꘧꘨꘩",
         "_type": "numeric"
       },
       "wara": {
         "_digits": "𑣠𑣡𑣢𑣣𑣤𑣥𑣦𑣧𑣨𑣩",
+        "_type": "numeric"
+      },
+      "wcho": {
+        "_digits": "𞋰𞋱𞋲𞋳𞋴𞋵𞋶𞋷𞋸𞋹",
         "_type": "numeric"
       }
     }

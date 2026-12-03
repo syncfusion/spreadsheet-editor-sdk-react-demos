@@ -34,8 +34,8 @@ function FreezePane() {
     return (
         <div className='control-pane'>
             <div className='control-section spreadsheet-control'>
-                <SpreadsheetComponent openUrl='http://localhost:62528/api/spreadsheet/open'
-                    saveUrl='http://localhost:62528/api/spreadsheet/save'
+                <SpreadsheetComponent openUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open'
+                    saveUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save'
                     ref={(ssObj) => { spreadsheet = ssObj }} created={onCreated.bind(this)}>
                     <SheetsDirective>
                         <SheetDirective name='Gross Salary' frozenRows={2} frozenColumns={2} selectedRange='C1'>
