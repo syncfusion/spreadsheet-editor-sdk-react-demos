@@ -40,7 +40,7 @@ function Comment() {
     }
     return (React.createElement("div", { className: 'control-pane' },
         React.createElement("div", { className: 'control-section spreadsheet-control' },
-            React.createElement(ej2_react_spreadsheet_1.SpreadsheetComponent, { ref: function (ssObj) { spreadsheet = ssObj; }, created: onCreated.bind(this), showCommentsPane: true, openUrl: 'http://localhost:62528/api/spreadsheet/open', saveUrl: 'http://localhost:62528/api/spreadsheet/save' },
+            React.createElement(ej2_react_spreadsheet_1.SpreadsheetComponent, { ref: function (ssObj) { spreadsheet = ssObj; }, created: onCreated.bind(this), showCommentsPane: true, openUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open', saveUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save' },
                 React.createElement(ej2_react_spreadsheet_1.SheetsDirective, null,
                     React.createElement(ej2_react_spreadsheet_1.SheetDirective, { name: 'Shipment Details' },
                         React.createElement(ej2_react_spreadsheet_1.RangesDirective, null,

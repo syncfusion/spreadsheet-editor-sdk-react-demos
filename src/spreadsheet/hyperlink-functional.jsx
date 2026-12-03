@@ -11,7 +11,7 @@ function Hyperlink() {
         updateSampleSection();
     }, []);
     let spreadsheet;
-    const style1 = { fontWeight: 'bold', textAlign: 'center', backgroundColor: '#279377', color: '#ffffff' };
+    const style1 = { fontWeight: 'bold', textAlign: 'center', backgroundColor: '#1B7962', color: '#FFFFFF' };
     const currencyFormat = '$#,##0.00';
     function onCreated() {
         spreadsheet.merge('Cart!A1:F2');
@@ -19,12 +19,12 @@ function Hyperlink() {
         spreadsheet.setBorder({ border: '1px solid #A6A6A6' }, 'Cart!A1:F12');
         spreadsheet.cellFormat({ textAlign: 'center', verticalAlign: 'middle' }, 'A1:F12');
         spreadsheet.cellFormat({
-            fontWeight: 'bold', textAlign: 'center', backgroundColor: '#279377',
-            color: '#ffffff'
+            fontWeight: 'bold', textAlign: 'center', backgroundColor: '#1B7962',
+            color: '#FFFFFF'
         }, 'Cart!A3:F3');
         spreadsheet.cellFormat({
-            fontWeight: 'bold', textAlign: 'center', backgroundColor: '#279377',
-            color: '#ffffff'
+            fontWeight: 'bold', textAlign: 'center', backgroundColor: '#1B7962',
+            color: '#FFFFFF'
         }, 'Stock!A1:E1');
         spreadsheet.wrap('Stock!B1:D1');
         spreadsheet.setBorder({ border: '1px solid #A6A6A6' }, 'Stock!A1:E10');
@@ -41,7 +41,7 @@ function Hyperlink() {
                             <RowsDirective>
                                 <RowDirective>
                                     <CellsDirective>
-                                        <CellDirective value='Shopping Cart' style={{ fontSize: '20pt', fontWeight: 'bold', textAlign: 'center', backgroundColor: '#279377', verticalAlign: 'middle', color: '#ffffff' }}></CellDirective>
+                                        <CellDirective value='Shopping Cart' style={{ fontSize: '20pt', fontWeight: 'bold', textAlign: 'center', backgroundColor: '#1B7962', verticalAlign: 'middle', color: '#FFFFFF' }}></CellDirective>
                                     </CellsDirective>
                                 </RowDirective>
                                 <RowDirective index={2}>

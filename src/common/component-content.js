@@ -610,7 +610,7 @@ function checkApiTableDataSource() {
         return;
     }
     var hash = location.hash.split('/');
-    var data = window.apiList[hash[2] + '/' + getRoutePathWithoutQuery(hash[3]).replace('.html', '')] || [];
+    var data = (window.apiList || {})[hash[2] + '/' + getRoutePathWithoutQuery(hash[3]).replace('.html', '')] || [];
     if (!data.length) {
         var host = document.getElementById('api-grid');
         if (host)

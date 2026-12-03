@@ -11,7 +11,7 @@ function Print() {
         updateSampleSection();
     }, []);
     let spreadsheet;
-    const cellStyle = { fontSize: '13pt', fontWeight: 'bold', textAlign: 'center', backgroundColor: '#919aff', verticalAlign: 'middle', color: '#ffffff' };
+    const cellStyle = { fontSize: '13pt', fontWeight: 'bold', textAlign: 'center', backgroundColor: '#4E4EE6', verticalAlign: 'middle', color: '#FFFFFF' };
     const currencyFormat = getFormatFromType('Currency');
     const chart = [{ type: 'Column', range: 'C2:D58' }];
     const image = [{ src: printImageBase64Url, height: 40, width: 80, top: 5, left: 130 }];
@@ -41,7 +41,7 @@ function Print() {
     }
     return (<div className='control-pane'>
             <div className='col-lg-8 control-section spreadsheet-control'>
-                <SpreadsheetComponent openUrl='http://localhost:62528/api/spreadsheet/open' saveUrl='http://localhost:62528/api/spreadsheet/save' ref={(ssObj) => { spreadsheet = ssObj; }} created={onCreated.bind(this)}>
+                <SpreadsheetComponent openUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open' saveUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save' ref={(ssObj) => { spreadsheet = ssObj; }} created={onCreated.bind(this)}>
                     <SheetsDirective>
                         <SheetDirective name='Car Sales'>
                             <RangesDirective>

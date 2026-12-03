@@ -43,7 +43,7 @@ var ProtectSheet = /** @class */ (function (_super) {
         var _this = this;
         return (React.createElement("div", { className: 'control-pane' },
             React.createElement("div", { className: 'control-section spreadsheet-control' },
-                React.createElement(ej2_react_spreadsheet_1.SpreadsheetComponent, { password: 'spreadsheet', openUrl: 'http://localhost:62528/api/spreadsheet/open', saveUrl: 'http://localhost:62528/api/spreadsheet/save', ref: function (ssObj) { _this.spreadsheet = ssObj; }, created: this.onCreated.bind(this), beforeCellRender: this.beforeCellRender.bind(this) },
+                React.createElement(ej2_react_spreadsheet_1.SpreadsheetComponent, { password: 'spreadsheet', openUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open', saveUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save', ref: function (ssObj) { _this.spreadsheet = ssObj; }, created: this.onCreated.bind(this), beforeCellRender: this.beforeCellRender.bind(this) },
                     React.createElement(ej2_react_spreadsheet_1.SheetsDirective, null,
                         React.createElement(ej2_react_spreadsheet_1.SheetDirective, { name: 'EMI Calculator', isProtected: true },
                             React.createElement(ej2_react_spreadsheet_1.RowsDirective, null,
