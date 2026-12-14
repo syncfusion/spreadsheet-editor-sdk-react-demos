@@ -51,6 +51,7 @@ let isPc: boolean = window.matchMedia('(min-width:850px)').matches;
 let resizeManualTrigger: boolean = false;
 let leftPaneRoot: Root | null = null;
 let tabRoot: Root | null = null;
+let themeLoadSequence: number = 0;
 /**
  * Themes to be redirect
  */
@@ -276,7 +277,7 @@ function renderSbPopups(): void {
   switcherPopup.hide();
   themeSwitherPopup.hide();
   themeDropDown = new DropDownList({
-    index: themeCollection.indexOf(selectedTheme.split('-')[0]),
+    index: themeCollection.indexOf(selectedTheme.replace('-dark', '')),
     change: (e: any) => {
       if (selectedTheme.includes('-dark') && !e.value.includes('highcontrast')) {
         switchTheme(e.value + '-dark');
@@ -362,8 +363,8 @@ function switchTheme(str: string): void {
   if (hash[1] !== str) {
     hash[1] = str;
     location.hash = hash.join('/');
-    localStorage.setItem('ej2-switch', select('.active', setResponsiveElement).id);
-    location.reload();
+    selectedTheme = str;
+    loadTheme(str);
     setSbLink();
   }
 }
@@ -395,7 +396,7 @@ function sbHeaderClick(action: string, preventSearch?: boolean): void {
       break;
     case 'toggleSettings':
       settingElement.classList.toggle('active');
-      themeDropDown.index = themeCollection.indexOf(selectedTheme);
+      themeDropDown.index = themeCollection.indexOf(selectedTheme.replace('-dark', ''));
       curPopup = settingsPopup;
       break;
   }
@@ -650,7 +651,7 @@ function highlight(searchString: string, listElement: any): void {
  * Mobile Right pane toggle functions
  */
 function toggleRightPane(): void {
-  themeDropDown.index = themeCollection.indexOf(selectedTheme);
+  themeDropDown.index = themeCollection.indexOf(selectedTheme.replace('-dark', ''));
   select('#right-sidebar').classList.remove('sb-hide');
   if (isMobile) {
     settingsidebar.toggle();
@@ -849,40 +850,48 @@ function processResize(e: any): void {
  */
 function loadTheme(theme: string): void {
   theme = themesToRedirect.indexOf(theme) !== -1 ? 'tailwind3': theme;
+  selectedTheme = theme;
+  const loadSequence: number = ++themeLoadSequence;
   let body: HTMLElement = document.body;
-  if (body.classList.length > 0) {
-    for (let themeItem of themeCollection) {
-      body.classList.remove(themeItem);
-    }
+  for (let themeItem of themeCollection) {
+    body.classList.remove(themeItem, themeItem + '-dark',
+      themeItem.includes('bootstrap5') ? themeItem.replace('bootstrap5', 'bootstrap5_3') : themeItem,
+      themeItem.includes('bootstrap5') ? themeItem.replace('bootstrap5', 'bootstrap5_3') + '-dark' : themeItem + '-dark');
   }
   body.classList.add(theme.includes('bootstrap5') ? theme.replace('bootstrap5', 'bootstrap5_3') : theme);
   const activeTheme: string = theme.replace('-dark', '');
+  themeList.querySelectorAll('.active').forEach((item: Element) => item.classList.remove('active'));
   themeList.querySelector('#' + activeTheme).classList.add('active');
   const linkEl = document.getElementById('themelink') as HTMLLinkElement;
   linkEl.onload = () => {
     linkEl.onload = null;
-    selectedTheme = theme;
-    //renderPopups
-    renderSbPopups();
-    bindEvents();
-    /**
-     * load elastic lunr
-     */
-    (elasticlunr as any).clearStopWords();
-    searchInstance = (elasticlunr as any).Index.load(searchJson);
-
-    if (!leftPaneRoot) { leftPaneRoot = createRoot(document.getElementById('left-pane-component')); }
-    leftPaneRoot.render(<LeftPane />);
-    setTimeout(()=>{
-    setSelectList();
-    //removeOverlay();
-    if (!tabRoot) { tabRoot = createRoot(document.getElementById('tab-component')); }
-    tabRoot.render(<Content key={selectedTheme} />);
-    if (!isMobile) {
-      document.querySelector('.sb-right-pane').scrollTop = 0;
+    if (loadSequence !== themeLoadSequence) {
+      return;
     }
-    }, 400);
-    
+    selectedTheme = theme;
+    if (themeDropDown) {
+      themeDropDown.index = themeCollection.indexOf(theme.replace('-dark', ''));
+    }
+    if (themeModeDropDown) {
+      themeModeDropDown.index = theme.includes('-dark') ? 1 : 0;
+    }
+    thememode.classList.toggle('hidden', !isMobile || theme.includes('highcontrast'));
+    if (!leftPaneRoot) {
+      renderSbPopups();
+      bindEvents();
+      (elasticlunr as any).clearStopWords();
+      searchInstance = (elasticlunr as any).Index.load(searchJson);
+      leftPaneRoot = createRoot(document.getElementById('left-pane-component'));
+      leftPaneRoot.render(<LeftPane />);
+      setTimeout(() => {
+        setSelectList();
+        if (!tabRoot) { tabRoot = createRoot(document.getElementById('tab-component')); }
+        tabRoot.render(<Content key={selectedTheme} />);
+        if (!isMobile) {
+          document.querySelector('.sb-right-pane').scrollTop = 0;
+        }
+      }, 400);
+    }
   };
   linkEl.href = './styles/' + (theme.includes('bootstrap5') ? theme.replace('bootstrap5', 'bootstrap5.3') : theme) + '.css';
 }
@@ -895,18 +904,21 @@ if ('serviceWorker' in navigator){
  *  themeChangebutton
  */
 function ThemeChangeButton() {
-  const [isVisible, setIsVisible] = useState(!selectedTheme.includes('highcontrast'));
+  const [theme, setTheme] = useState(selectedTheme);
+  useEffect(() => {
+    const syncTheme = () => setTheme(selectedTheme);
+    window.addEventListener('hashchange', syncTheme);
+    return () => window.removeEventListener('hashchange', syncTheme);
+  }, []);
+  const isVisible = !theme.includes('highcontrast');
   const handleButton = () => {
-    const isDark = selectedTheme.includes('-dark');
-    const isNewThemeDark = isDark ? selectedTheme.replace('-dark', '') : (selectedTheme + '-dark');
+    const isDark = theme.includes('-dark');
+    const isNewThemeDark = isDark ? theme.replace('-dark', '') : (theme + '-dark');
     switchTheme(isNewThemeDark);
   }
-  useEffect(() => {
-    setIsVisible(!selectedTheme.includes('highcontrast'));
-  }, [selectedTheme])
   const buttonClasses = `sb-themeswitch-btn ${!isVisible ? 'hidden' : ''}`;
   return (
-    <button className={buttonClasses} onClick={handleButton}><span className={`sb-icons ${selectedTheme.includes('-dark') ? 'dark-theme' : 'light-theme'}`}></span>{selectedTheme.includes('-dark') ? 'LIGHT' : 'DARK'}</button>
+    <button className={buttonClasses} onClick={handleButton}><span className={`sb-icons ${theme.includes('-dark') ? 'dark-theme' : 'light-theme'}`}></span>{theme.includes('-dark') ? 'LIGHT' : 'DARK'}</button>
   )
 }
 

@@ -51,6 +51,7 @@ var isPc = window.matchMedia('(min-width:850px)').matches;
 var resizeManualTrigger = false;
 var leftPaneRoot = null;
 var tabRoot = null;
+var themeLoadSequence = 0;
 /**
  * Themes to be redirect
  */
@@ -270,7 +271,7 @@ function renderSbPopups() {
     switcherPopup.hide();
     themeSwitherPopup.hide();
     themeDropDown = new ej2_react_dropdowns_1.DropDownList({
-        index: themeCollection.indexOf(exports.selectedTheme.split('-')[0]),
+        index: themeCollection.indexOf(exports.selectedTheme.replace('-dark', '')),
         change: function (e) {
             if (exports.selectedTheme.includes('-dark') && !e.value.includes('highcontrast')) {
                 switchTheme(e.value + '-dark');
@@ -354,8 +355,8 @@ function switchTheme(str) {
     if (hash[1] !== str) {
         hash[1] = str;
         location.hash = hash.join('/');
-        localStorage.setItem('ej2-switch', (0, ej2_base_1.select)('.active', exports.setResponsiveElement).id);
-        location.reload();
+        exports.selectedTheme = str;
+        loadTheme(str);
         setSbLink();
     }
 }
@@ -385,7 +386,7 @@ function sbHeaderClick(action, preventSearch) {
             break;
         case 'toggleSettings':
             settingElement.classList.toggle('active');
-            themeDropDown.index = themeCollection.indexOf(exports.selectedTheme);
+            themeDropDown.index = themeCollection.indexOf(exports.selectedTheme.replace('-dark', ''));
             curPopup = settingsPopup;
             break;
     }
@@ -635,7 +636,7 @@ function highlight(searchString, listElement) {
  * Mobile Right pane toggle functions
  */
 function toggleRightPane() {
-    themeDropDown.index = themeCollection.indexOf(exports.selectedTheme);
+    themeDropDown.index = themeCollection.indexOf(exports.selectedTheme.replace('-dark', ''));
     (0, ej2_base_1.select)('#right-sidebar').classList.remove('sb-hide');
     if (isMobile) {
         settingsidebar.toggle();
@@ -823,43 +824,49 @@ function processResize(e) {
  */
 function loadTheme(theme) {
     theme = themesToRedirect.indexOf(theme) !== -1 ? 'tailwind3' : theme;
+    exports.selectedTheme = theme;
+    var loadSequence = ++themeLoadSequence;
     var body = document.body;
-    if (body.classList.length > 0) {
-        for (var _i = 0, themeCollection_1 = themeCollection; _i < themeCollection_1.length; _i++) {
-            var themeItem = themeCollection_1[_i];
-            body.classList.remove(themeItem);
-        }
+    for (var _i = 0, themeCollection_1 = themeCollection; _i < themeCollection_1.length; _i++) {
+        var themeItem = themeCollection_1[_i];
+        body.classList.remove(themeItem, themeItem + '-dark', themeItem.includes('bootstrap5') ? themeItem.replace('bootstrap5', 'bootstrap5_3') : themeItem, themeItem.includes('bootstrap5') ? themeItem.replace('bootstrap5', 'bootstrap5_3') + '-dark' : themeItem + '-dark');
     }
     body.classList.add(theme.includes('bootstrap5') ? theme.replace('bootstrap5', 'bootstrap5_3') : theme);
     var activeTheme = theme.replace('-dark', '');
+    themeList.querySelectorAll('.active').forEach(function (item) { return item.classList.remove('active'); });
     themeList.querySelector('#' + activeTheme).classList.add('active');
     var linkEl = document.getElementById('themelink');
     linkEl.onload = function () {
         linkEl.onload = null;
-        exports.selectedTheme = theme;
-        //renderPopups
-        renderSbPopups();
-        bindEvents();
-        /**
-         * load elastic lunr
-         */
-        elasticlunr.clearStopWords();
-        searchInstance = elasticlunr.Index.load(searchJson);
-        if (!leftPaneRoot) {
-            leftPaneRoot = (0, client_1.createRoot)(document.getElementById('left-pane-component'));
+        if (loadSequence !== themeLoadSequence) {
+            return;
         }
-        leftPaneRoot.render(React.createElement(leftpane_1.LeftPane, null));
-        setTimeout(function () {
-            (0, leftpane_1.setSelectList)();
-            //removeOverlay();
-            if (!tabRoot) {
-                tabRoot = (0, client_1.createRoot)(document.getElementById('tab-component'));
-            }
-            tabRoot.render(React.createElement(component_content_1.Content, { key: exports.selectedTheme }));
-            if (!isMobile) {
-                document.querySelector('.sb-right-pane').scrollTop = 0;
-            }
-        }, 400);
+        exports.selectedTheme = theme;
+        if (themeDropDown) {
+            themeDropDown.index = themeCollection.indexOf(theme.replace('-dark', ''));
+        }
+        if (themeModeDropDown) {
+            themeModeDropDown.index = theme.includes('-dark') ? 1 : 0;
+        }
+        thememode.classList.toggle('hidden', !isMobile || theme.includes('highcontrast'));
+        if (!leftPaneRoot) {
+            renderSbPopups();
+            bindEvents();
+            elasticlunr.clearStopWords();
+            searchInstance = elasticlunr.Index.load(searchJson);
+            leftPaneRoot = (0, client_1.createRoot)(document.getElementById('left-pane-component'));
+            leftPaneRoot.render(React.createElement(leftpane_1.LeftPane, null));
+            setTimeout(function () {
+                (0, leftpane_1.setSelectList)();
+                if (!tabRoot) {
+                    tabRoot = (0, client_1.createRoot)(document.getElementById('tab-component'));
+                }
+                tabRoot.render(React.createElement(component_content_1.Content, { key: exports.selectedTheme }));
+                if (!isMobile) {
+                    document.querySelector('.sb-right-pane').scrollTop = 0;
+                }
+            }, 400);
+        }
     };
     linkEl.href = './styles/' + (theme.includes('bootstrap5') ? theme.replace('bootstrap5', 'bootstrap5.3') : theme) + '.css';
 }
@@ -870,19 +877,22 @@ if ('serviceWorker' in navigator) {
  *  themeChangebutton
  */
 function ThemeChangeButton() {
-    var _a = (0, react_1.useState)(!exports.selectedTheme.includes('highcontrast')), isVisible = _a[0], setIsVisible = _a[1];
+    var _a = (0, react_1.useState)(exports.selectedTheme), theme = _a[0], setTheme = _a[1];
+    (0, react_1.useEffect)(function () {
+        var syncTheme = function () { return setTheme(exports.selectedTheme); };
+        window.addEventListener('hashchange', syncTheme);
+        return function () { return window.removeEventListener('hashchange', syncTheme); };
+    }, []);
+    var isVisible = !theme.includes('highcontrast');
     var handleButton = function () {
-        var isDark = exports.selectedTheme.includes('-dark');
-        var isNewThemeDark = isDark ? exports.selectedTheme.replace('-dark', '') : (exports.selectedTheme + '-dark');
+        var isDark = theme.includes('-dark');
+        var isNewThemeDark = isDark ? theme.replace('-dark', '') : (theme + '-dark');
         switchTheme(isNewThemeDark);
     };
-    (0, react_1.useEffect)(function () {
-        setIsVisible(!exports.selectedTheme.includes('highcontrast'));
-    }, [exports.selectedTheme]);
     var buttonClasses = "sb-themeswitch-btn ".concat(!isVisible ? 'hidden' : '');
     return (React.createElement("button", { className: buttonClasses, onClick: handleButton },
-        React.createElement("span", { className: "sb-icons ".concat(exports.selectedTheme.includes('-dark') ? 'dark-theme' : 'light-theme') }),
-        exports.selectedTheme.includes('-dark') ? 'LIGHT' : 'DARK'));
+        React.createElement("span", { className: "sb-icons ".concat(theme.includes('-dark') ? 'dark-theme' : 'light-theme') }),
+        theme.includes('-dark') ? 'LIGHT' : 'DARK'));
 }
 if (!isMobile) {
     (0, client_1.createRoot)(document.getElementById('dark-light-content')).render(React.createElement(ThemeChangeButton, null));

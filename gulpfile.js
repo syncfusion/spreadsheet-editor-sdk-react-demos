@@ -6,6 +6,8 @@ var gulpWebpack = require('gulp-webpack');
 var elasticlunr = require('elasticlunr');
 var glob = require('glob');
 var fs = require('fs');
+var path = require('path');
+var packageJson = require('./package.json');
 var configRegex = /\[(.*)\]/;
 var shelljs = require('shelljs');
 var runSequence = require('gulp4-run-sequence');
@@ -202,9 +204,73 @@ gulp.task('jsx', gulp.series(function (done) {
  * Writes the StackBlitz project data (-stack.json) for each sample from its .jsx source.
  */
 gulp.task('stack-json', gulp.series(function (done) {
-    var deps = { '@syncfusion/ej2-base': '*', '@syncfusion/ej2-react-base': '*', '@syncfusion/ej2-react-spreadsheet': '*', 'react': '18.3.0', 'react-dom': '18.3.0' };
+    var packageDependencies = extend({}, packageJson.dependencies, packageJson.devDependencies);
+    var syncfusionVersion = packageJson.dependencies['@syncfusion/ej2'];
+    var sampleBasePath = path.resolve('./src/common/sample-base');
+    var sampleBaseShim = "import * as React from 'react';\n" +
+        "export class SampleBase extends React.PureComponent {}\n" +
+        "export function updateSampleSection() {}\n" +
+        "export function updateAISampleSection() {}\n";
+
+    function resolveLocalImport(fromFile, request) {
+        var target = path.resolve(path.dirname(fromFile), request);
+        var candidates = [target, target + '.jsx', target + '.js', target + '.tsx', target + '.ts',
+            target + '.css', target + '.json', path.join(target, 'index.js')];
+        for (var i = 0; i < candidates.length; i++) {
+            if (fs.existsSync(candidates[i]) && fs.statSync(candidates[i]).isFile()) {
+                return candidates[i];
+            }
+        }
+        throw new Error('Unable to resolve StackBlitz sample import "' + request + '" from ' + fromFile);
+    }
+
+    function addSampleFile(sourcePath, files, dependencies, visited) {
+        sourcePath = path.resolve(sourcePath);
+        var outputPath = path.relative(process.cwd(), sourcePath).replace(/\\/g, '/');
+        if (visited[outputPath]) {
+            return;
+        }
+        visited[outputPath] = true;
+
+        if (sourcePath.indexOf(sampleBasePath) === 0) {
+            files['src/common/sample-base.js'] = sampleBaseShim;
+            dependencies.react = packageDependencies.react;
+            return;
+        }
+
+        var source = fs.readFileSync(sourcePath, 'utf8');
+        files[outputPath] = source;
+        var match;
+        var sourceImports = /\b(?:from\s*|import\s*)['"]([^'"]+)['"]/g;
+        while ((match = sourceImports.exec(source)) !== null) {
+            var request = match[1];
+            if (request.charAt(0) === '.') {
+                addSampleFile(resolveLocalImport(sourcePath, request), files, dependencies, visited);
+            } else {
+                var packageName = request.indexOf('@') === 0
+                    ? request.split('/').slice(0, 2).join('/')
+                    : request.split('/')[0];
+                dependencies[packageName] = packageDependencies[packageName] || '*';
+            }
+        }
+    }
+
     glob.sync('./src/spreadsheet/*.jsx').forEach(function (f) {
-        var project = { 'index.js': fs.readFileSync(f, 'utf8'), 'dependencies': JSON.stringify(deps) };
+        var files = {
+            'public/index.html': '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="https://cdn.syncfusion.com/ej2/' + syncfusionVersion + '/{{theme}}.css"><title>Syncfusion React Sample</title></head><body><div id="root"></div></body></html>'
+        };
+        var dependencies = { react: packageDependencies.react, 'react-dom': packageDependencies['react-dom'] };
+        var visited = {};
+        var fileName = path.basename(f, '.jsx');
+        addSampleFile(f, files, dependencies, visited);
+        files['src/index.js'] = "import * as React from 'react';\n" +
+            "import { createRoot } from 'react-dom/client';\n" +
+            "import Sample from './spreadsheet/" + fileName + "';\n" +
+            "createRoot(document.getElementById('root')).render(<Sample />);\n";
+        var project = { dependencies: JSON.stringify(dependencies) };
+        Object.keys(files).forEach(function (file) {
+            project[file] = files[file];
+        });
         fs.writeFileSync(f.replace(/\.jsx$/, '') + '-stack.json', JSON.stringify(project));
     });
     done();
