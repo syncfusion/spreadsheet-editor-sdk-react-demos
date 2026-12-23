@@ -422,7 +422,11 @@ function renderSourceTabContent(): void {
 
     let openNew: HTMLAnchorElement = (select('#openNew') as HTMLAnchorElement);
     if (openNew) {
-        openNew.href = location.href;
+        let urlParts: string[] = location.href.split('#');
+        let isAlreadySampleOnly: boolean = /(?:\?|&)sampleOnly=true(?:&|$)/.test(urlParts[0]);
+        let querySeparator: string = urlParts[0].indexOf('?') === -1 ? '?' : '&';
+        openNew.href = urlParts[0] + (isAlreadySampleOnly ? '' : querySeparator + 'sampleOnly=true') +
+            (urlParts.length > 1 ? '#' + urlParts.slice(1).join('#') : '');
     }
     if (Browser.isDevice) {
         if (window.sampleOrder.indexOf(getRoutePathWithoutQuery(location.hash.split('/').slice(2).join('/'))) == -1) {

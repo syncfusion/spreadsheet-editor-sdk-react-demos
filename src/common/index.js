@@ -36,6 +36,10 @@ var matchedCurrency = {
 ej2_base_1.L10n.load(locale_string_1.Locale);
 (0, ej2_base_1.setCulture)('en');
 (0, ej2_base_1.registerLicense)('{SyncfusionJSLicensekey}');
+var isSampleOnlyView = /(?:^|&)sampleOnly=true(?:&|$)/.test(window.location.search.replace(/^\?/, ''));
+if (isSampleOnlyView) {
+    document.body.classList.add('sb-sample-only-view');
+}
 /**
  * Mobile View.
  */
@@ -185,7 +189,10 @@ loadTheme(exports.selectedTheme);
  */
 function setSbLink() {
     var hrefLink = location.hash.split('/').slice(1);
-    var href = location.href = '#/' + exports.selectedTheme + '/' + hrefLink.slice(1).join('/');
+    var normalizedHash = '#/' + exports.selectedTheme + '/' + hrefLink.slice(1).join('/');
+    var href = location.href = isSampleOnlyView
+        ? location.pathname + location.search + normalizedHash
+        : normalizedHash;
     var link = href.match(urlRegex);
     var sample = href.match(sampleRegex);
     for (var _i = 0, sbArray_1 = sbArray; _i < sbArray_1.length; _i++) {

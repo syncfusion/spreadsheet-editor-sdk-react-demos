@@ -35,6 +35,11 @@ L10n.load(Locale);
 setCulture('en');
 registerLicense('{SyncfusionJSLicensekey}');
 
+const isSampleOnlyView: boolean = /(?:^|&)sampleOnly=true(?:&|$)/.test(window.location.search.replace(/^\?/, ''));
+if (isSampleOnlyView) {
+  document.body.classList.add('sb-sample-only-view');
+}
+
 /**
  * Mobile View.
  */
@@ -194,7 +199,10 @@ loadTheme(selectedTheme);
  */
 export function setSbLink(): void {
   let hrefLink: string[] = location.hash.split('/').slice(1);
-  let href: string = location.href = '#/' + selectedTheme + '/' + hrefLink.slice(1).join('/');
+  let normalizedHash: string = '#/' + selectedTheme + '/' + hrefLink.slice(1).join('/');
+  let href: string = location.href = isSampleOnlyView
+    ? location.pathname + location.search + normalizedHash
+    : normalizedHash;
   let link: string[] = href.match(urlRegex);
   let sample: string[] = href.match(sampleRegex);
   for (let sb of sbArray) {

@@ -417,7 +417,11 @@ function renderSourceTabContent() {
     updatePlunker();
     var openNew = (0, ej2_base_1.select)('#openNew');
     if (openNew) {
-        openNew.href = location.href;
+        var urlParts = location.href.split('#');
+        var isAlreadySampleOnly = /(?:\?|&)sampleOnly=true(?:&|$)/.test(urlParts[0]);
+        var querySeparator = urlParts[0].indexOf('?') === -1 ? '?' : '&';
+        openNew.href = urlParts[0] + (isAlreadySampleOnly ? '' : querySeparator + 'sampleOnly=true') +
+            (urlParts.length > 1 ? '#' + urlParts.slice(1).join('#') : '');
     }
     if (ej2_base_1.Browser.isDevice) {
         if (window.sampleOrder.indexOf(getRoutePathWithoutQuery(location.hash.split('/').slice(2).join('/'))) == -1) {
