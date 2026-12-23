@@ -818,6 +818,21 @@ div#sample-header {
     background: #fff;
 }
 
+body.sb-sample-only-view #left-sidebar,
+body.sb-sample-only-view #sb-toggle-left,
+body.sb-sample-only-view .sb-mobilefooter {
+    display: none !important;
+}
+
+body.sb-sample-only-view .sb-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+}
+
+body.sb-sample-only-view .sb-right-pane {
+    left: 0;
+}
+
 .copycode::before {
     content: '\e70a';
     font-size: 25px;

@@ -25,8 +25,8 @@ export class SortingAndFiltering extends SampleBase<{}, {}> {
         return (
             <div className='control-pane'>
                 <div className='control-section spreadsheet-control'>
-                    <SpreadsheetComponent ref={(ssObj) => { this.spreadsheet = ssObj }} openUrl='http://localhost:62528/api/spreadsheet/open'
-                        saveUrl='http://localhost:62528/api/spreadsheet/save' created={this.onCreated.bind(this)}>
+                    <SpreadsheetComponent ref={(ssObj) => { this.spreadsheet = ssObj }} openUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open'
+                        saveUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save' created={this.onCreated.bind(this)}>
                         <SheetsDirective>
                             <SheetDirective name='Employee Details'>
                                 <RangesDirective>

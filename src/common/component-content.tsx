@@ -325,12 +325,23 @@ function updatePlunker(): void {
     if (!(aiControlRegex).test(path)) {
         let fileName: string = isFunctional ? 'src/' + path + '-functional-stack.json' : 'src/' + path + '-stack.json';
         let plunk: Ajax = new Ajax(fileName, 'GET', false);
+        const openPlnkr: HTMLButtonElement = select('#open-plnkr') as HTMLButtonElement;
+        if (openPlnkr) {
+            openPlnkr.disabled = true;
+        }
         let promise: Promise<Ajax> = plunk.send();
         promise.then((result: Object) => {
-            if (select('#open-plnkr') as any) {
-                (select('#open-plnkr') as any).disabled = false;
+            if (path !== getRoutePathWithoutQuery(location.hash.split('/').slice(2).join('/'))) {
+                return;
             }
             plunker(result as string);
+            if (openPlnkr) {
+                openPlnkr.disabled = false;
+            }
+        }).catch(() => {
+            if (path === getRoutePathWithoutQuery(location.hash.split('/').slice(2).join('/')) && openPlnkr) {
+                openPlnkr.title = 'Unable to load the StackBlitz project for this sample.';
+            }
         });
     }
 }
@@ -409,14 +420,13 @@ function renderSourceTabContent(): void {
     }
     updatePlunker();
 
-    let openNew: HTMLFormElement = (select('#openNew') as HTMLFormElement);
+    let openNew: HTMLAnchorElement = (select('#openNew') as HTMLAnchorElement);
     if (openNew) {
-        let baseHref: string = location.href.split('#')[0];
-        const suffix: string = 'index.html';
-        if (baseHref && baseHref.endsWith(suffix)) { // Check if it ends with 'index.html' and remove it
-            baseHref = baseHref.substring(0, baseHref.length - suffix.length);
-        }
-        openNew.href = baseHref + path + '/';
+        let urlParts: string[] = location.href.split('#');
+        let isAlreadySampleOnly: boolean = /(?:\?|&)sampleOnly=true(?:&|$)/.test(urlParts[0]);
+        let querySeparator: string = urlParts[0].indexOf('?') === -1 ? '?' : '&';
+        openNew.href = urlParts[0] + (isAlreadySampleOnly ? '' : querySeparator + 'sampleOnly=true') +
+            (urlParts.length > 1 ? '#' + urlParts.slice(1).join('#') : '');
     }
     if (Browser.isDevice) {
         if (window.sampleOrder.indexOf(getRoutePathWithoutQuery(location.hash.split('/').slice(2).join('/'))) == -1) {
@@ -491,7 +501,10 @@ function plunker(results: string): void {
 function createStackInput(name: string, value: string, form: HTMLFormElement): void {
     let input: HTMLElement = createElement('input');
     input.setAttribute('type', 'hidden');
-    input.setAttribute('value', value.replace(/{{theme}}/g, selectedTheme).replace(/{{ripple}}/,
+    const stackTheme: string = selectedTheme.includes('bootstrap5')
+        ? selectedTheme.replace('bootstrap5', 'bootstrap5.3')
+        : selectedTheme;
+    input.setAttribute('value', value.replace(/{{theme}}/g, stackTheme).replace(/{{ripple}}/,
         (selectedTheme === 'material') ? 'import { enableRipple } from \'@syncfusion/ej2-base\';\nenableRipple(true);\n' : ''));
     input.setAttribute('name', name);
     form.appendChild(input);
@@ -619,7 +632,7 @@ export function checkApiTableDataSource(): void {
         return;
     }
     let hash: string[] = location.hash.split('/');
-    let data: Object[] = window.apiList[hash[2] + '/' + getRoutePathWithoutQuery(hash[3]).replace('.html', '')] || [];
+    let data: Object[] = (window.apiList || {})[hash[2] + '/' + getRoutePathWithoutQuery(hash[3]).replace('.html', '')] || [];
     if (!data.length) {
         const host = document.getElementById('api-grid');
         if (host) host.innerHTML = '';
@@ -822,7 +835,7 @@ export class Content extends React.Component<{}, {}> {
         // Visual parity with "Edit in StackBlitz" — same `.sb-plnr-section`
         // styles (borderless text link, identical typography and color).
         let wcagTemplate: string = '<span class="sb-plnkr-text">WCAG 2.2</span>';
-        let openNewTemplate: string = '<div class="sb-custom-item sb-open-new-wrapper"><a id="openNew" target="_blank" role="tab" aria-label="Open new window">' +
+        let openNewTemplate: string = '<div class="sb-custom-item sb-open-new-wrapper"><a id="openNew" target="_blank" aria-label="Open new window">' +
             '<div class="sb-icons sb-icon-Popout"></div></a></div>';
         let plnrTemplate: string = '<span class="sb-icons sb-icons-plnkr"></span><span class="sb-plnkr-text">Edit in StackBlitz</span>';
         // Required toolbar order: WCAG 2.2 | Edit in StackBlitz | Open in New Window
@@ -831,7 +844,7 @@ export class Content extends React.Component<{}, {}> {
         // wrapper as Edit in StackBlitz so the visual treatment stays in
         // parity (borderless icon+text link, same typography and color).
         let contentToolbarTemplate: string = '<button id="wcag-btn" role="tab" aria-label="WCAG 2.2 accessibility check" tabindex="0" class="sb-custom-item sb-plnr-section">' +
-            wcagTemplate + '</button>' + hsplitter + '<div class="sb-desktop-setting"><button id="open-plnkr" role="tab" aria-label="Open Edit in StackBlitz" tabindex="0" class="sb-custom-item sb-plnr-section">' +
+            wcagTemplate + '</button>' + hsplitter + '<div class="sb-desktop-setting"><button id="open-plnkr" aria-label="Open Edit in StackBlitz" tabindex="0" class="sb-custom-item sb-plnr-section">' +
             plnrTemplate + '</button>' + hsplitter + openNewTemplate + '</div>' +
             '<div class="sb-icons sb-mobile-setting sb-hide"></div>';
 

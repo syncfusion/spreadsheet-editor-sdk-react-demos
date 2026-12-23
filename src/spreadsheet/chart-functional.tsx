@@ -18,13 +18,13 @@ function Chart() {
     }, [])
     let spreadsheet: SpreadsheetComponent;
     const style: CellStyleModel = {
-        backgroundColor: '#e56590', color: '#fff',
+        backgroundColor: '#D21856', color: '#F5F5F5',
         fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle'
     };
     const chart: ChartModel[] = [{ type: 'Column', range: 'A3:E10' }];
     function onCreated(): void {
         // Formatting cells dynamically using cellFormat method
-        spreadsheet.cellFormat({ backgroundColor: '#e56590', color: '#fff', fontWeight: 'bold', textAlign: 'center' }, 'A3:E3');
+        spreadsheet.cellFormat({ backgroundColor: '#D21856', color: '#F5F5F5', fontWeight: 'bold', textAlign: 'center' }, 'A3:E3');
         // Applying currency format to the specified range.
         spreadsheet.numberFormat('$#,##0.00', 'B4:E10');
         // Merging the cells from A1 to E1
@@ -34,8 +34,8 @@ function Chart() {
     return (
         <div className='control-pane'>
             <div className='control-section spreadsheet-control'>
-                <SpreadsheetComponent openUrl='http://localhost:62528/api/spreadsheet/open'
-                    saveUrl='http://localhost:62528/api/spreadsheet/save'
+                <SpreadsheetComponent openUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open'
+                    saveUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save'
                     ref={(ssObj) => { spreadsheet = ssObj }} created={onCreated.bind(this)}>
                     <SheetsDirective>
                         <SheetDirective name='GDP'>

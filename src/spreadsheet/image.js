@@ -39,8 +39,8 @@ var Image = /** @class */ (function (_super) {
         this.spreadsheet.merge('B2:F2');
         this.spreadsheet.merge('B4:F4');
         this.spreadsheet.cellFormat({ fontSize: '28pt', fontFamily: 'Arial', color: '#3a3838', verticalAlign: 'middle', textAlign: 'center' }, 'B4');
-        this.spreadsheet.cellFormat({ fontSize: '16pt', fontFamily: 'Calibri', color: '#757171', verticalAlign: 'middle' }, 'B6:F6');
-        this.spreadsheet.cellFormat({ fontSize: '14pt', fontFamily: 'Calibri', color: '#757171', verticalAlign: 'middle', textAlign: 'center' }, 'B7:B13');
+        this.spreadsheet.cellFormat({ fontSize: '16pt', fontFamily: 'Calibri', color: '#332F2F', verticalAlign: 'middle' }, 'B6:F6');
+        this.spreadsheet.cellFormat({ fontSize: '14pt', fontFamily: 'Calibri', color: '#332F2F', verticalAlign: 'middle', textAlign: 'center' }, 'B7:B13');
         this.spreadsheet.cellFormat({ fontSize: '14pt', color: '#000000', verticalAlign: 'middle' }, 'C7:F13');
         this.spreadsheet.setBorder({ border: '1px solid #e0e0e0' }, 'B7:F13', 'Horizontal');
     };
@@ -48,7 +48,7 @@ var Image = /** @class */ (function (_super) {
         var _this = this;
         return (React.createElement("div", { className: 'control-pane' },
             React.createElement("div", { className: 'control-section spreadsheet-control' },
-                React.createElement(ej2_react_spreadsheet_3.SpreadsheetComponent, { openUrl: 'http://localhost:62528/api/spreadsheet/open', saveUrl: 'http://localhost:62528/api/spreadsheet/save', ref: function (ssObj) { _this.spreadsheet = ssObj; }, created: this.onCreated.bind(this), showRibbon: false, showFormulaBar: false },
+                React.createElement(ej2_react_spreadsheet_3.SpreadsheetComponent, { openUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open', saveUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save', ref: function (ssObj) { _this.spreadsheet = ssObj; }, created: this.onCreated.bind(this), showRibbon: false, showFormulaBar: false },
                     React.createElement(ej2_react_spreadsheet_1.SheetsDirective, null,
                         React.createElement(ej2_react_spreadsheet_1.SheetDirective, { name: 'Weekly Diet Planner', showGridLines: false, selectedRange: 'B4' },
                             React.createElement(ej2_react_spreadsheet_2.RowsDirective, null,

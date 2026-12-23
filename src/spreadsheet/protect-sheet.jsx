@@ -20,7 +20,7 @@ export class ProtectSheet extends SampleBase {
     render() {
         return (<div className='control-pane'>
                 <div className='control-section spreadsheet-control'>
-                    <SpreadsheetComponent password='spreadsheet' openUrl='http://localhost:62528/api/spreadsheet/open' saveUrl='http://localhost:62528/api/spreadsheet/save' ref={(ssObj) => { this.spreadsheet = ssObj; }} created={this.onCreated.bind(this)} beforeCellRender={this.beforeCellRender.bind(this)}>
+                    <SpreadsheetComponent password='spreadsheet' openUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open' saveUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save' ref={(ssObj) => { this.spreadsheet = ssObj; }} created={this.onCreated.bind(this)} beforeCellRender={this.beforeCellRender.bind(this)}>
                         <SheetsDirective>
                             <SheetDirective name='EMI Calculator' isProtected={true}>
                                 <RowsDirective>

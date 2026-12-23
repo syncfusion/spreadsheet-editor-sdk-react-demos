@@ -8,7 +8,7 @@ import { printData, yearlyReport, printImageBase64Url } from './data';
 import './spreadsheet.css';
 export class Print extends SampleBase {
     spreadsheet;
-    cellStyle = { fontSize: '13pt', fontWeight: 'bold', textAlign: 'center', backgroundColor: '#919aff', verticalAlign: 'middle', color: '#ffffff' };
+    cellStyle = { fontSize: '13pt', fontWeight: 'bold', textAlign: 'center', backgroundColor: '#4E4EE6', verticalAlign: 'middle', color: '#FFFFFF' };
     currencyFormat = getFormatFromType('Currency');
     chart = [{ type: 'Column', range: 'C2:D58' }];
     image = [{ src: printImageBase64Url, height: 40, width: 80, top: 5, left: 130 }];
@@ -39,7 +39,7 @@ export class Print extends SampleBase {
     render() {
         return (<div className='control-pane'>
                 <div className='col-lg-8 control-section spreadsheet-control'>
-                    <SpreadsheetComponent openUrl='http://localhost:62528/api/spreadsheet/open' saveUrl='http://localhost:62528/api/spreadsheet/save' ref={(ssObj) => { this.spreadsheet = ssObj; }} created={this.onCreated.bind(this)}>
+                    <SpreadsheetComponent openUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open' saveUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save' ref={(ssObj) => { this.spreadsheet = ssObj; }} created={this.onCreated.bind(this)}>
                         <SheetsDirective>
                             <SheetDirective name='Car Sales'>
                                 <RangesDirective>

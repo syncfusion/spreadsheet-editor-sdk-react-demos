@@ -28,8 +28,8 @@ export class RemoteDataBinding extends SampleBase<{}, {}> {
         return (
             <div className='control-pane'>
                 <div className='control-section spreadsheet-control'>
-                    <SpreadsheetComponent openUrl='http://localhost:62528/api/spreadsheet/open'
-                        saveUrl='http://localhost:62528/api/spreadsheet/save'
+                    <SpreadsheetComponent openUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open'
+                        saveUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save'
                         ref={(ssObj) => { this.spreadsheet = ssObj }} created={this.onCreated.bind(this)}>
                             <SheetsDirective>
                             <SheetDirective name='Shipment Details'>

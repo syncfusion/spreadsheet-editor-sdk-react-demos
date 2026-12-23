@@ -31,14 +31,14 @@ var Chart = /** @class */ (function (_super) {
     __extends(Chart, _super);
     function Chart() {
         var _this = _super !== null && _super.apply(this, arguments) || this;
-        _this.style = { backgroundColor: '#e56590', color: '#fff',
+        _this.style = { backgroundColor: '#D21856', color: '#F5F5F5',
             fontWeight: 'bold', textAlign: 'center', verticalAlign: 'middle' };
         _this.chart = [{ type: 'Column', range: 'A3:E10' }];
         return _this;
     }
     Chart.prototype.onCreated = function () {
         // Formatting cells dynamically using cellFormat method
-        this.spreadsheet.cellFormat({ backgroundColor: '#e56590', color: '#fff', fontWeight: 'bold', textAlign: 'center' }, 'A3:E3');
+        this.spreadsheet.cellFormat({ backgroundColor: '#D21856', color: '#F5F5F5', fontWeight: 'bold', textAlign: 'center' }, 'A3:E3');
         // Applying currency format to the specified range.
         this.spreadsheet.numberFormat('$#,##0.00', 'B4:E10');
         // Merging the cells from A1 to E1
@@ -48,7 +48,7 @@ var Chart = /** @class */ (function (_super) {
         var _this = this;
         return (React.createElement("div", { className: 'control-pane' },
             React.createElement("div", { className: 'control-section spreadsheet-control' },
-                React.createElement(ej2_react_spreadsheet_1.SpreadsheetComponent, { openUrl: 'http://localhost:62528/api/spreadsheet/open', saveUrl: 'http://localhost:62528/api/spreadsheet/save', ref: function (ssObj) { _this.spreadsheet = ssObj; }, created: this.onCreated.bind(this) },
+                React.createElement(ej2_react_spreadsheet_1.SpreadsheetComponent, { openUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open', saveUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save', ref: function (ssObj) { _this.spreadsheet = ssObj; }, created: this.onCreated.bind(this) },
                     React.createElement(ej2_react_spreadsheet_1.SheetsDirective, null,
                         React.createElement(ej2_react_spreadsheet_1.SheetDirective, { name: 'GDP' },
                             React.createElement(ej2_react_spreadsheet_2.RowsDirective, null,

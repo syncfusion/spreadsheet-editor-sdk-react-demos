@@ -15,7 +15,7 @@ export class NumberFormatting extends SampleBase<{}, {}> {
         this.spreadsheet.cellFormat({ textAlign: 'center' }, 'A4:A14');
         this.spreadsheet.cellFormat({ textAlign: 'center' }, 'C4:C14');
         this.spreadsheet.cellFormat({ backgroundColor: '#F9FBE7' }, 'A4:E15');
-        this.spreadsheet.cellFormat({ backgroundColor: '#1E88E5', color: '#F5F5F5' }, 'A1:E2');
+        this.spreadsheet.cellFormat({ backgroundColor: '#266EAD', color: '#F5F5F5' }, 'A1:E2');
         this.spreadsheet.cellFormat({ backgroundColor: '#BBDEFB' }, 'A3:E3');
         this.spreadsheet.cellFormat({ backgroundColor: '#B3E5FC' }, 'A15:E17');
         // Apply format to the specified range in the active sheet.

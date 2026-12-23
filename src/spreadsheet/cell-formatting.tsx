@@ -188,16 +188,16 @@ export class CellFormatting extends SampleBase<{}, {}> {
                 //Applying cell formatting before rendering the particular cell.
                 switch (args.cell.value) {
                     case 'Delivered':
-                        this.spreadsheet.cellFormat({ color: '#10c469', textDecoration: 'line-through' }, args.address);
+                        this.spreadsheet.cellFormat({ color: '#205107', textDecoration: 'line-through' }, args.address);
                         break;
                     case 'Shipped':
-                        this.spreadsheet.cellFormat({ color: '#62c9e8' }, args.address);
+                        this.spreadsheet.cellFormat({ color: '#01579B' }, args.address);
                         break;
                     case 'Pending':
-                        this.spreadsheet.cellFormat({ color: '#FFC107', textDecoration: 'underline' }, args.address);
+                        this.spreadsheet.cellFormat({ color: '#914C00', textDecoration: 'underline' }, args.address);
                         break;
                     case 'Cancelled':
-                        this.spreadsheet.cellFormat({ color: '#ff5b5b' }, args.address);
+                        this.spreadsheet.cellFormat({ color: '#B3261E' }, args.address);
                         break;
                 }
             }

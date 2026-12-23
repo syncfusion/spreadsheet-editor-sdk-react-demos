@@ -321,12 +321,23 @@ function updatePlunker() {
     if (!(aiControlRegex).test(path)) {
         var fileName = isFunctional ? 'src/' + path + '-functional-stack.json' : 'src/' + path + '-stack.json';
         var plunk = new ej2_base_1.Ajax(fileName, 'GET', false);
+        var openPlnkr_1 = (0, ej2_base_1.select)('#open-plnkr');
+        if (openPlnkr_1) {
+            openPlnkr_1.disabled = true;
+        }
         var promise = plunk.send();
         promise.then(function (result) {
-            if ((0, ej2_base_1.select)('#open-plnkr')) {
-                (0, ej2_base_1.select)('#open-plnkr').disabled = false;
+            if (path !== getRoutePathWithoutQuery(location.hash.split('/').slice(2).join('/'))) {
+                return;
             }
             plunker(result);
+            if (openPlnkr_1) {
+                openPlnkr_1.disabled = false;
+            }
+        }).catch(function () {
+            if (path === getRoutePathWithoutQuery(location.hash.split('/').slice(2).join('/')) && openPlnkr_1) {
+                openPlnkr_1.title = 'Unable to load the StackBlitz project for this sample.';
+            }
         });
     }
 }
@@ -406,12 +417,11 @@ function renderSourceTabContent() {
     updatePlunker();
     var openNew = (0, ej2_base_1.select)('#openNew');
     if (openNew) {
-        var baseHref = location.href.split('#')[0];
-        var suffix = 'index.html';
-        if (baseHref && baseHref.endsWith(suffix)) { // Check if it ends with 'index.html' and remove it
-            baseHref = baseHref.substring(0, baseHref.length - suffix.length);
-        }
-        openNew.href = baseHref + path + '/';
+        var urlParts = location.href.split('#');
+        var isAlreadySampleOnly = /(?:\?|&)sampleOnly=true(?:&|$)/.test(urlParts[0]);
+        var querySeparator = urlParts[0].indexOf('?') === -1 ? '?' : '&';
+        openNew.href = urlParts[0] + (isAlreadySampleOnly ? '' : querySeparator + 'sampleOnly=true') +
+            (urlParts.length > 1 ? '#' + urlParts.slice(1).join('#') : '');
     }
     if (ej2_base_1.Browser.isDevice) {
         if (window.sampleOrder.indexOf(getRoutePathWithoutQuery(location.hash.split('/').slice(2).join('/'))) == -1) {
@@ -478,7 +488,10 @@ function plunker(results) {
 function createStackInput(name, value, form) {
     var input = (0, ej2_base_1.createElement)('input');
     input.setAttribute('type', 'hidden');
-    input.setAttribute('value', value.replace(/{{theme}}/g, index_1.selectedTheme).replace(/{{ripple}}/, (index_1.selectedTheme === 'material') ? 'import { enableRipple } from \'@syncfusion/ej2-base\';\nenableRipple(true);\n' : ''));
+    var stackTheme = index_1.selectedTheme.includes('bootstrap5')
+        ? index_1.selectedTheme.replace('bootstrap5', 'bootstrap5.3')
+        : index_1.selectedTheme;
+    input.setAttribute('value', value.replace(/{{theme}}/g, stackTheme).replace(/{{ripple}}/, (index_1.selectedTheme === 'material') ? 'import { enableRipple } from \'@syncfusion/ej2-base\';\nenableRipple(true);\n' : ''));
     input.setAttribute('name', name);
     form.appendChild(input);
 }
@@ -610,7 +623,7 @@ function checkApiTableDataSource() {
         return;
     }
     var hash = location.hash.split('/');
-    var data = window.apiList[hash[2] + '/' + getRoutePathWithoutQuery(hash[3]).replace('.html', '')] || [];
+    var data = (window.apiList || {})[hash[2] + '/' + getRoutePathWithoutQuery(hash[3]).replace('.html', '')] || [];
     if (!data.length) {
         var host = document.getElementById('api-grid');
         if (host)
@@ -846,7 +859,7 @@ var Content = /** @class */ (function (_super) {
         // Visual parity with "Edit in StackBlitz" — same `.sb-plnr-section`
         // styles (borderless text link, identical typography and color).
         var wcagTemplate = '<span class="sb-plnkr-text">WCAG 2.2</span>';
-        var openNewTemplate = '<div class="sb-custom-item sb-open-new-wrapper"><a id="openNew" target="_blank" role="tab" aria-label="Open new window">' +
+        var openNewTemplate = '<div class="sb-custom-item sb-open-new-wrapper"><a id="openNew" target="_blank" aria-label="Open new window">' +
             '<div class="sb-icons sb-icon-Popout"></div></a></div>';
         var plnrTemplate = '<span class="sb-icons sb-icons-plnkr"></span><span class="sb-plnkr-text">Edit in StackBlitz</span>';
         // Required toolbar order: WCAG 2.2 | Edit in StackBlitz | Open in New Window
@@ -855,7 +868,7 @@ var Content = /** @class */ (function (_super) {
         // wrapper as Edit in StackBlitz so the visual treatment stays in
         // parity (borderless icon+text link, same typography and color).
         var contentToolbarTemplate = '<button id="wcag-btn" role="tab" aria-label="WCAG 2.2 accessibility check" tabindex="0" class="sb-custom-item sb-plnr-section">' +
-            wcagTemplate + '</button>' + hsplitter + '<div class="sb-desktop-setting"><button id="open-plnkr" role="tab" aria-label="Open Edit in StackBlitz" tabindex="0" class="sb-custom-item sb-plnr-section">' +
+            wcagTemplate + '</button>' + hsplitter + '<div class="sb-desktop-setting"><button id="open-plnkr" aria-label="Open Edit in StackBlitz" tabindex="0" class="sb-custom-item sb-plnr-section">' +
             plnrTemplate + '</button>' + hsplitter + openNewTemplate + '</div>' +
             '<div class="sb-icons sb-mobile-setting sb-hide"></div>';
         this.tabContentToolbar = (0, ej2_base_1.createElement)('div', { className: 'sb-content-toolbar', innerHTML: contentToolbarTemplate });

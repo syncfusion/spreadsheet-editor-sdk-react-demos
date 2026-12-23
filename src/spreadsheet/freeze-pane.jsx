@@ -23,7 +23,7 @@ export class FreezePane extends SampleBase {
     render() {
         return (<div className='control-pane'>
                 <div className='control-section spreadsheet-control'>
-                    <SpreadsheetComponent openUrl='http://localhost:62528/api/spreadsheet/open' saveUrl='http://localhost:62528/api/spreadsheet/save' ref={(ssObj) => { this.spreadsheet = ssObj; }} created={this.onCreated.bind(this)}>
+                    <SpreadsheetComponent openUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open' saveUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save' ref={(ssObj) => { this.spreadsheet = ssObj; }} created={this.onCreated.bind(this)}>
                         <SheetsDirective>
                             <SheetDirective name='Gross Salary' frozenRows={2} frozenColumns={2} selectedRange='C1'>
                                 <RangesDirective>
@@ -97,6 +97,31 @@ export class FreezePane extends SampleBase {
                         <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#freezepanes">Freeze Panes API Reference</a></li>
                         <li><a target="_blank" href="https://www.syncfusion.com/spreadsheet-editor-sdk/react-spreadsheet-editor">React Spreadsheet Editor Overview</a></li>
                     </ul>
+                </div>
+                <div id="description">
+                    <p>
+                        Freeze Panes helps you to keep particular rows or columns visible when scrolling the sheet content in the spreadsheet.
+                        You can specify the number of frozen rows and columns using <code>frozenRows</code> and <code>frozenColumns</code> properties inside the `Sheet` property.
+                    </p>
+                    <p>
+                        In this sample, the first 2 rows and columns are frozen using the `frozenRows` and `frozenColumns` properties.
+                    </p>
+                    <p>
+                        Learn how to freeze rows and columns so they stay visible while scrolling, as demonstrated in this sample.
+                    </p>
+                    <p><strong>Documentation Links</strong></p>
+                    <ul>
+                        <li><a target="_blank" href="https://help.syncfusion.com/document-processing/excel/spreadsheet/react/rows-and-columns/freeze-pane">Freeze Panes</a></li>
+                        <li><a target="_blank" href="https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#freezepanes">API Reference</a></li>
+                    </ul>
+                    <p><strong>More Resources</strong></p>
+                    <ul>
+                        <li><a target="_blank" href="https://support.syncfusion.com/kb/web/section/1272">Knowledge Base</a></li>
+                    </ul>
+                    <p>
+                        Looking for the full React Spreadsheet Editor overview, features, pricing, and documentation? Visit the
+                        <a target="_blank" href="https://www.syncfusion.com/spreadsheet-editor-sdk/react-spreadsheet-editor"> React Spreadsheet Editor</a> page.
+                    </p>
                 </div>
             </div>);
     }

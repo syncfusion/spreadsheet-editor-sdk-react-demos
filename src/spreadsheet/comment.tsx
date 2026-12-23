@@ -44,8 +44,8 @@ export class Comment extends SampleBase<{}, {}> {
                 <div className='control-section spreadsheet-control'>
                     <SpreadsheetComponent ref={(ssObj) => { this.spreadsheet = ssObj }}
                         created={this.onCreated.bind(this)} showCommentsPane={true}
-                        openUrl='http://localhost:62528/api/spreadsheet/open'
-                        saveUrl='http://localhost:62528/api/spreadsheet/save' 
+                        openUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open'
+                        saveUrl='https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save' 
                        >
                         <SheetsDirective>
                             <SheetDirective name='Shipment Details'>

@@ -28,7 +28,7 @@ var Hyperlink = /** @class */ (function (_super) {
     __extends(Hyperlink, _super);
     function Hyperlink() {
         var _this = _super !== null && _super.apply(this, arguments) || this;
-        _this.style1 = { fontWeight: 'bold', textAlign: 'center', backgroundColor: '#279377', color: '#ffffff' };
+        _this.style1 = { fontWeight: 'bold', textAlign: 'center', backgroundColor: '#1B7962', color: '#FFFFFF' };
         _this.currencyFormat = '$#,##0.00';
         return _this;
     }
@@ -38,12 +38,12 @@ var Hyperlink = /** @class */ (function (_super) {
         this.spreadsheet.setBorder({ border: '1px solid #A6A6A6' }, 'Cart!A1:F12');
         this.spreadsheet.cellFormat({ textAlign: 'center', verticalAlign: 'middle' }, 'A1:F12');
         this.spreadsheet.cellFormat({
-            fontWeight: 'bold', textAlign: 'center', backgroundColor: '#279377',
-            color: '#ffffff'
+            fontWeight: 'bold', textAlign: 'center', backgroundColor: '#1B7962',
+            color: '#FFFFFF'
         }, 'Cart!A3:F3');
         this.spreadsheet.cellFormat({
-            fontWeight: 'bold', textAlign: 'center', backgroundColor: '#279377',
-            color: '#ffffff'
+            fontWeight: 'bold', textAlign: 'center', backgroundColor: '#1B7962',
+            color: '#FFFFFF'
         }, 'Stock!A1:E1');
         this.spreadsheet.wrap('Stock!B1:D1');
         this.spreadsheet.setBorder({ border: '1px solid #A6A6A6' }, 'Stock!A1:E10');
@@ -61,7 +61,7 @@ var Hyperlink = /** @class */ (function (_super) {
                             React.createElement(ej2_react_spreadsheet_1.RowsDirective, null,
                                 React.createElement(ej2_react_spreadsheet_1.RowDirective, null,
                                     React.createElement(ej2_react_spreadsheet_1.CellsDirective, null,
-                                        React.createElement(ej2_react_spreadsheet_1.CellDirective, { value: 'Shopping Cart', style: { fontSize: '20pt', fontWeight: 'bold', textAlign: 'center', backgroundColor: '#279377', verticalAlign: 'middle', color: '#ffffff' } }))),
+                                        React.createElement(ej2_react_spreadsheet_1.CellDirective, { value: 'Shopping Cart', style: { fontSize: '20pt', fontWeight: 'bold', textAlign: 'center', backgroundColor: '#1B7962', verticalAlign: 'middle', color: '#FFFFFF' } }))),
                                 React.createElement(ej2_react_spreadsheet_1.RowDirective, { index: 2 },
                                     React.createElement(ej2_react_spreadsheet_1.CellsDirective, null,
                                         React.createElement(ej2_react_spreadsheet_1.CellDirective, { value: 'Product ID', style: this.style1 }))),

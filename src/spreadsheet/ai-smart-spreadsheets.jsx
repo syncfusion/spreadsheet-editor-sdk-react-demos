@@ -1,6 +1,9 @@
 import * as React from 'react';
 import { SampleBase } from '../common/sample-base';
 import { updateAISampleSection } from '../common/sample-base';
+/* custom code start*/
+import SmartSpreadsheetComponent from './ai-smart-spreadsheet';
+/* custom code end*/
 export class SmartSpreadsheet extends SampleBase {
     componentDidMount() {
         updateAISampleSection();

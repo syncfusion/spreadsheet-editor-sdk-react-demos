@@ -13,7 +13,7 @@ function Print() {
         (0, sample_base_1.updateSampleSection)();
     }, []);
     var spreadsheet;
-    var cellStyle = { fontSize: '13pt', fontWeight: 'bold', textAlign: 'center', backgroundColor: '#919aff', verticalAlign: 'middle', color: '#ffffff' };
+    var cellStyle = { fontSize: '13pt', fontWeight: 'bold', textAlign: 'center', backgroundColor: '#4E4EE6', verticalAlign: 'middle', color: '#FFFFFF' };
     var currencyFormat = (0, ej2_react_spreadsheet_1.getFormatFromType)('Currency');
     var chart = [{ type: 'Column', range: 'C2:D58' }];
     var image = [{ src: data_1.printImageBase64Url, height: 40, width: 80, top: 5, left: 130 }];
@@ -43,7 +43,7 @@ function Print() {
     }
     return (React.createElement("div", { className: 'control-pane' },
         React.createElement("div", { className: 'col-lg-8 control-section spreadsheet-control' },
-            React.createElement(ej2_react_spreadsheet_1.SpreadsheetComponent, { openUrl: 'http://localhost:62528/api/spreadsheet/open', saveUrl: 'http://localhost:62528/api/spreadsheet/save', ref: function (ssObj) { spreadsheet = ssObj; }, created: onCreated.bind(this) },
+            React.createElement(ej2_react_spreadsheet_1.SpreadsheetComponent, { openUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/open', saveUrl: 'https://document.syncfusion.com/web-services/spreadsheet-editor/api/spreadsheet/save', ref: function (ssObj) { spreadsheet = ssObj; }, created: onCreated.bind(this) },
                 React.createElement(ej2_react_spreadsheet_1.SheetsDirective, null,
                     React.createElement(ej2_react_spreadsheet_1.SheetDirective, { name: 'Car Sales' },
                         React.createElement(ej2_react_spreadsheet_1.RangesDirective, null,

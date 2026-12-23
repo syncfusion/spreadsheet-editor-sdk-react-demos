@@ -20,7 +20,7 @@ function Formula() {
             name: 'High', refersTo: '=D2:D11'
         }];
     function onCreated() {
-        spreadsheet.cellFormat({ fontWeight: 'bold', backgroundColor: '#279377', color: '#fff', textAlign: 'center', verticalAlign: 'middle', fontSize: '14px' }, 'A1:F1');
+        spreadsheet.cellFormat({ fontWeight: 'bold', backgroundColor: '#177A61', color: '#FFFFFF', textAlign: 'center', verticalAlign: 'middle', fontSize: '14px' }, 'A1:F1');
         spreadsheet.cellFormat({ fontWeight: 'bold', backgroundColor: '#EEEEEE' }, 'A12:F15');
         spreadsheet.numberFormat('0.00', 'F2:F11');
     }
